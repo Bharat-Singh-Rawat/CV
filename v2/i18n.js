@@ -136,6 +136,14 @@
         fr: { 'View in 3D': 'Voir en 3D', 'In the news.': 'Dans la presse.', 'See all stories': 'Voir tous les articles', 'Read the stories': 'Lire les articles', 'News': 'Presse', 'Outreach': 'Vulgarisation' },
         gu: { 'View in 3D': '3Dમાં જુઓ', 'In the news.': 'સમાચારમાં.', 'See all stories': 'બધા લેખો જુઓ', 'Read the stories': 'લેખો વાંચો', 'News': 'સમાચાર', 'Outreach': 'જનજાગૃતિ' }
     };
+    // the testimonials notebook (screenshots from the AEgIS collaboration channel)
+    const NOTE = {
+        es: { 'Testimonials.': 'Testimonios.', 'What my AEgIS collaborators said about the work, straight from our channel.': 'Lo que mis colegas de AEgIS dijeron del trabajo, directamente de nuestro canal.', 'Read': 'Leer', 'Testimonials': 'Testimonios', 'Notes from the AEgIS collaboration channel': 'Notas del canal de la colaboración AEgIS', 'Open': 'Abrir', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente', 'Tap to enlarge': 'Toca para ampliar', 'Click to enlarge': 'Haz clic para ampliar' },
+        ru: { 'Testimonials.': 'Отзывы.', 'What my AEgIS collaborators said about the work, straight from our channel.': 'Что коллеги по AEgIS говорили о работе — прямо из нашего канала.', 'Read': 'Читать', 'Testimonials': 'Отзывы', 'Notes from the AEgIS collaboration channel': 'Записи из канала коллаборации AEgIS', 'Open': 'Открыть', 'Previous page': 'Предыдущая страница', 'Next page': 'Следующая страница', 'Tap to enlarge': 'Нажмите, чтобы увеличить', 'Click to enlarge': 'Нажмите, чтобы увеличить' },
+        fr: { 'Testimonials.': 'Témoignages.', 'What my AEgIS collaborators said about the work, straight from our channel.': 'Ce que mes collègues d’AEgIS ont dit du travail, tiré directement de notre canal.', 'Read': 'Lire', 'Testimonials': 'Témoignages', 'Notes from the AEgIS collaboration channel': 'Notes du canal de la collaboration AEgIS', 'Open': 'Ouvrir', 'Previous page': 'Page précédente', 'Next page': 'Page suivante', 'Tap to enlarge': 'Touchez pour agrandir', 'Click to enlarge': 'Cliquez pour agrandir' },
+        gu: { 'Testimonials.': 'પ્રશંસાપત્રો.', 'What my AEgIS collaborators said about the work, straight from our channel.': 'AEgIS ના મારા સહકર્મીઓએ કામ વિશે શું કહ્યું — સીધું અમારી ચેનલમાંથી.', 'Read': 'વાંચો', 'Testimonials': 'પ્રશંસાપત્રો', 'Notes from the AEgIS collaboration channel': 'AEgIS સહયોગ ચેનલની નોંધો', 'Open': 'ખોલો', 'Previous page': 'પાછલું પાનું', 'Next page': 'આગલું પાનું', 'Tap to enlarge': 'મોટું કરવા ટૅપ કરો', 'Click to enlarge': 'મોટું કરવા ક્લિક કરો' }
+    };
+    Object.keys(NOTE).forEach(l => { UI[l] = Object.assign({}, NOTE[l], UI[l]); });
     Object.keys(MORE).forEach(l => { UI[l] = Object.assign({}, MORE[l], UI[l]); });
     window.T = T;
 

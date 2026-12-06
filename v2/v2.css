@@ -719,6 +719,7 @@ html[lang="es"] .topnav a, html[lang="ru"] .topnav a { padding: 6px 8px; font-si
 .play-text p { margin: 0; color: var(--muted); font-size: 0.97rem; }
 .play-best { color: var(--text); font-weight: 600; white-space: nowrap; }
 .play-btn { flex: none; }
+button.play-btn { border: 0; font: inherit; font-size: 1.05rem; cursor: pointer; }   /* buttons (Play, Read) match the link buttons: no default border */
 @media (max-width: 600px) { .play-card { flex-wrap: wrap; padding: 20px; gap: 14px; } .play-btn { width: 100%; text-align: center; } }
 
 .game-ov {
@@ -1366,3 +1367,83 @@ html[data-theme="dark"] .hero-glow { background: radial-gradient(42% 38% at 50% 
 html[data-theme="dark"].depth-full .section:not(.contact)::before {
     background: radial-gradient(34% 30% at 12% 30%, rgba(41, 151, 255, 0.08), transparent 70%),
                 radial-gradient(28% 26% at 88% 70%, rgba(255, 159, 10, 0.05), transparent 70%); }
+
+/* ---------- testimonials (notebook.js): top-bound spiral notebook of channel screenshots ---------- */
+.nb-card { margin-top: 16px; }
+.nb-mini { position: relative; width: 96px; height: 60px; flex: none; border-radius: 10px; background: #1d1d1f; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.nb-mini-page {
+    position: absolute; left: 10px; right: 10px; top: 12px; bottom: 7px; border-radius: 4px; padding: 9px 8px 0; display: flex; flex-direction: column; gap: 6px;
+    background-color: #fdfdfb; background-image: linear-gradient(rgba(0, 113, 227, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 113, 227, 0.12) 1px, transparent 1px); background-size: 6px 6px;
+    transform-origin: 50% 0; transition: transform 0.5s var(--ease);
+}
+.nb-mini-page b { display: block; height: 3px; border-radius: 2px; background: #86868b; opacity: 0.55; }
+.nb-mini-page b:nth-child(2) { width: 80%; } .nb-mini-page b:nth-child(3) { width: 55%; }
+.nb-mini-rings { position: absolute; z-index: 1; left: 14px; right: 14px; top: 6px; display: flex; justify-content: space-between; }
+.nb-mini-rings i { width: 3px; height: 11px; border-radius: 2px; background: linear-gradient(90deg, #5d5d62, #e3e3e8 45%, #8e8e93); }
+.nb-card:hover .nb-mini-page { transform: perspective(200px) rotateX(18deg); }
+@media (prefers-reduced-motion: reduce) { .nb-card:hover .nb-mini-page { transform: none; } }
+html.nb-open { overflow: hidden; }
+.nb { position: fixed; inset: 0; z-index: 620; display: grid; place-items: center; opacity: 0; transition: opacity 0.35s var(--ease); }
+.nb[hidden] { display: none; }
+.nb.in { opacity: 1; }
+.nb-bg { position: absolute; inset: 0; background: rgba(20, 20, 22, 0.55); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.nb-x {
+    position: absolute; top: 18px; right: 18px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(255, 255, 255, 0.16); color: #fff; display: grid; place-items: center; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.nb-x:hover { background: rgba(255, 255, 255, 0.26); }
+.nb-x svg, .nb-ctrl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nb-stage { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 22px; transform: translateY(14px) scale(0.97); transition: transform 0.5s var(--ease); }
+.nb.in .nb-stage { transform: none; }
+.nb-book:focus { outline: none; }
+.nb-book {
+    --pw: min(1000px, 92vw); --paper: #fdfdfb; --grid: rgba(0, 113, 227, 0.07); --ink: #1d1d1f; --soft: #86868b;
+    position: relative; width: var(--pw); height: min(calc(var(--pw) * 0.62), 76vh); perspective: 2600px; margin-top: 16px;
+}
+.nb-under { position: absolute; inset: 0; border-radius: 14px; background: var(--paper);
+    box-shadow: 0 3px 0 -1px #e8e8e6, 0 6px 0 -2px #dcdcda, 0 30px 80px rgba(0, 0, 0, 0.35); }
+.nb-rings { position: absolute; z-index: 60; top: -15px; left: 5%; right: 5%; height: 30px; display: flex; justify-content: space-between; pointer-events: none; }
+.nb-rings i { width: 7px; height: 30px; border-radius: 4px; background: linear-gradient(90deg, #5d5d62, #e3e3e8 45%, #8e8e93); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3); }
+.nb-sheet {
+    position: absolute; inset: 0; border-radius: 14px; overflow: hidden; transform-origin: 50% 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background-color: var(--paper); color: var(--ink);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px; background-position: -1px 20px;
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0s;
+}
+.nb-sheet.flipped { transform: rotateX(165deg); opacity: 0; transition: transform 0.6s cubic-bezier(0.5, 0.1, 0.3, 1), opacity 0.2s 0.32s; pointer-events: none; }
+.nb-still .nb-sheet { transition: opacity 0.22s ease; }
+.nb-still .nb-sheet.flipped { transform: none; transition: opacity 0.22s ease; }
+.nb-still .nb-sheet:not(.current):not(.flipped) { opacity: 0; }
+.nb-page { display: flex; flex-direction: column; padding: 34px clamp(16px, 3.4vw, 40px) 14px; }
+.nb-page header, .nb-page footer { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--soft); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.nb-page header span:first-child { color: var(--ink); font-weight: 600; }
+.nb-page footer { justify-content: center; font-size: 0.74rem; }
+.nb-shot { flex: 1; min-height: 0; display: grid; place-items: center; padding: 14px 0; border: 0; background: none; cursor: zoom-in; }
+.nb-shot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07); }
+.nb-cover { background: #1d1d1f; background-image: none; color: #f5f5f7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; cursor: pointer; text-align: center; padding: 24px; }
+.nb-label { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px; padding: 26px 46px; display: flex; flex-direction: column; gap: 8px; }
+.nb-k { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a1a1a6; }
+.nb-label h3 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; }
+.nb-who { color: #a1a1a6; font-size: 0.95rem; }
+.nb-cnote { margin: 0; font-size: 0.82rem; line-height: 1.55; color: #86868b; }
+.nb-start { border: 0; border-radius: 980px; padding: 10px 22px; background: #f5f5f7; color: #1d1d1f; font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: transform 0.3s var(--ease); }
+.nb-start:hover { transform: scale(1.04); }
+.nb-ctrl { display: flex; align-items: center; gap: 18px; color: #fff; }
+.nb-ctrl button { width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(255, 255, 255, 0.16); transition: background 0.2s, opacity 0.2s; }
+.nb-ctrl button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.28); }
+.nb-ctrl button:disabled { opacity: 0.3; cursor: default; }
+.nb-count { min-width: 44px; text-align: center; font-size: 0.85rem; color: rgba(255, 255, 255, 0.8); font-variant-numeric: tabular-nums; }
+html[data-theme="dark"] .nb-book { --paper: #1c1c1e; --grid: rgba(255, 255, 255, 0.05); --ink: #f5f5f7; --soft: #8e8e93; }
+html[data-theme="dark"] .nb-under { box-shadow: 0 3px 0 -1px #2a2a2c, 0 6px 0 -2px #333336, 0 30px 80px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] .nb-cover { background: #2c2c2e; }
+html[data-theme="dark"] .nb-shot img { border-color: rgba(255, 255, 255, 0.1); box-shadow: none; }
+@media (max-width: 600px) {
+    .nb-book { --pw: 94vw; height: min(96vw, 58vh); }
+    .nb-rings { left: 7%; right: 7%; }
+    .nb-rings i:nth-child(even) { display: none; }
+    .nb-page { padding: 32px 12px 12px; }
+    .nb-label { padding: 22px 28px; }
+    .nb-x { top: 12px; right: 12px; }
+}
