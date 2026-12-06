@@ -1419,7 +1419,7 @@ html.nb-open { overflow: hidden; }
 .nb-page header, .nb-page footer { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--soft); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
 .nb-page header span:first-child { color: var(--ink); font-weight: 600; }
 .nb-page footer { justify-content: center; font-size: 0.74rem; }
-.nb-shot { flex: 1; min-height: 0; display: grid; place-items: center; padding: 14px 0; border: 0; background: none; cursor: zoom-in; }
+.nb-shot { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 14px 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
 .nb-shot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07); }
 .nb-cover { background: #1d1d1f; background-image: none; color: #f5f5f7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; cursor: pointer; text-align: center; padding: 24px; }

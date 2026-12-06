@@ -1,6 +1,6 @@
 /* =====================================================================
    Testimonials: a card in "Beyond the lab" (under the library) opens a top-bound
-   spiral notebook with screenshots from the AEgIS collaboration channel (PROFILE.notebook).
+   spiral notebook with screenshots of messages about my work (PROFILE.notebook).
    - Pages flip up over the rings (Reduce Motion: a plain crossfade).
    - Arrows / swipe / ← → keys turn pages, Esc closes, a picture opens in the Photos viewer.
    - Built on first open, so nothing loads until someone asks for it.
@@ -12,7 +12,8 @@
     const T = window.T || (s => s);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const touch = matchMedia('(hover: none)').matches;
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const kicker = [...new Set(pages.map(p => (p.from || '').split(' · ')[0]).filter(Boolean))].join(' · ');
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/PY-BEMCS/g, 'PY\u2011BEMCS');   // keep the code name on one line
 
     // ---- the card, same family as the Retro corner and library cards ----
     const card = document.createElement('div');
@@ -21,7 +22,7 @@
         <div class="nb-mini" aria-hidden="true"><span class="nb-mini-rings">${'<i></i>'.repeat(6)}</span><span class="nb-mini-page"><b></b><b></b><b></b></span></div>
         <div class="play-text">
             <h3>${esc(T('Testimonials.'))}</h3>
-            <p>${esc(T('What my AEgIS collaborators said about the work, straight from our channel.'))}</p>
+            <p>${esc(T('Messages from AEgIS collaborators and from people using my PY-BEMCS code.'))}</p>
         </div>
         <button type="button" class="btn play-btn nb-read">${esc(T('Read'))} ›</button>`;
     after.insertAdjacentElement('afterend', card);
@@ -44,16 +45,16 @@
                     <div class="nb-under" aria-hidden="true"></div>
                     <section class="nb-sheet nb-cover">
                         <div class="nb-label">
-                            <span class="nb-k">AEgIS · CERN</span>
+                            <span class="nb-k">${esc(kicker)}</span>
                             <h3>${esc(T('Testimonials'))}</h3>
                             <span class="nb-who">${esc((P.name || '').replace(/\b([A-Z])([A-Z]+)\b/g, (m, a, b) => a + b.toLowerCase()))}</span>
                         </div>
-                        <p class="nb-cnote">${esc(T('Notes from the AEgIS collaboration channel'))}</p>
+                        <p class="nb-cnote">${esc(T('Messages from AEgIS collaborators and from people using my PY-BEMCS code.'))}</p>
                         <button class="nb-start" type="button">${esc(T('Open'))} ›</button>
                     </section>
                     ${pages.map((p, i) => `
                     <section class="nb-sheet nb-page">
-                        <header><span>AEgIS · CERN</span><span>${i + 1}</span></header>
+                        <header><span>${esc(p.from || '')}</span><span>${i + 1}</span></header>
                         <button class="nb-shot" type="button" data-i="${i}" aria-label="${esc(hint)}">
                             <img data-src="${esc(p.img)}" alt="" width="${p.w || ''}" height="${p.h || ''}" decoding="async">
                         </button>
